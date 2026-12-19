@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ## Run the notebook
 ```bash
-jupyter lab Final_Diabetes_Prediction_Project.ipynb     # then Kernel > Restart & Run All
+jupyter lab Final_Diabetes_Prediction_Project.ipynb
 ```
 Run it from the project folder (it reads `data/Diabetes-NHANESDataset.csv` and writes to `outputs/`). Runtime on a single CPU core is about 3–4 minutes. All random states are fixed (`42`), so results are reproducible.
 
