@@ -1,0 +1,174 @@
+{
+  "model_name": "Gradient Boosting",
+  "feature_cols": [
+    "LBXIN",
+    "LBXCP",
+    "VNLDHDLRATIO",
+    "VNTOTHDRATIO",
+    "LBDHDD",
+    "LBDLDL",
+    "BMXWAIST",
+    "BMXSUB",
+    "BMXBMI",
+    "VNLBAVEBPXDI",
+    "LBXSBU",
+    "LBXSC3SI",
+    "LBXSTB",
+    "LBXSATSI",
+    "LBXSAL",
+    "URXUMA",
+    "URXUMS",
+    "LBXSAPSI",
+    "LBXAPB",
+    "VNAVEBPXSY",
+    "LBXSCH",
+    "LBXSTR",
+    "LBXTC",
+    "LBXTR"
+  ],
+  "ranges": {
+    "LBXIN": [
+      0.0,
+      2603.686
+    ],
+    "LBXCP": [
+      0.0,
+      14.0449
+    ],
+    "VNLDHDLRATIO": [
+      0.0,
+      36.401273347
+    ],
+    "VNTOTHDRATIO": [
+      0.0,
+      44.4295454545
+    ],
+    "LBDHDD": [
+      0.0,
+      248.0
+    ],
+    "LBDLDL": [
+      0.0,
+      691.0
+    ],
+    "BMXWAIST": [
+      20.35,
+      190.15
+    ],
+    "BMXSUB": [
+      0.0,
+      51.42
+    ],
+    "BMXBMI": [
+      0.1789999999999985,
+      142.031
+    ],
+    "VNLBAVEBPXDI": [
+      0.0,
+      152.26666670330002
+    ],
+    "LBXSBU": [
+      0.0,
+      107.7
+    ],
+    "LBXSC3SI": [
+      2.0,
+      50.0
+    ],
+    "LBXSTB": [
+      0.0,
+      14.190000000000001
+    ],
+    "LBXSATSI": [
+      0.0,
+      2196.6
+    ],
+    "LBXSAL": [
+      0.71,
+      6.59
+    ],
+    "URXUMA": [
+      0.0,
+      26883.98
+    ],
+    "URXUMS": [
+      0.0,
+      26883.98
+    ],
+    "LBXSAPSI": [
+      0.0,
+      1515.1
+    ],
+    "LBXAPB": [
+      0.0,
+      284.4
+    ],
+    "VNAVEBPXSY": [
+      47.333333337,
+      255.333333333
+    ],
+    "LBXSCH": [
+      0.29999999999999716,
+      776.7
+    ],
+    "LBXSTR": [
+      0.0,
+      6662.4
+    ],
+    "LBXTC": [
+      0.0,
+      793.1
+    ],
+    "LBXTR": [
+      0.0,
+      4655.3
+    ]
+  },
+  "medians": {
+    "LBXIN": 10.307500000000001,
+    "LBXCP": 0.753,
+    "VNLDHDLRATIO": 2.1258802814999997,
+    "VNTOTHDRATIO": 3.682539683,
+    "LBDHDD": 50.0,
+    "LBDLDL": 110.0,
+    "BMXWAIST": 94.0,
+    "BMXSUB": 18.8,
+    "BMXBMI": 26.7,
+    "VNLBAVEBPXDI": 69.33333333,
+    "LBXSBU": 13.0,
+    "LBXSC3SI": 25.0,
+    "LBXSTB": 0.6,
+    "LBXSATSI": 18.0,
+    "LBXSAL": 4.2,
+    "URXUMA": 8.4,
+    "URXUMS": 8.9,
+    "LBXSAPSI": 76.0,
+    "LBXAPB": 91.0,
+    "VNAVEBPXSY": 119.3333333,
+    "LBXSCH": 190.0,
+    "LBXSTR": 104.0,
+    "LBXTC": 188.5,
+    "LBXTR": 103.0
+  },
+  "key_features": [
+    "LBXIN",
+    "LBXTR",
+    "LBDLDL",
+    "VNLDHDLRATIO",
+    "LBXSBU",
+    "BMXWAIST",
+    "LBXCP",
+    "URXUMA",
+    "LBXSTR",
+    "VNAVEBPXSY"
+  ],
+  "use_engineered_features": true,
+  "random_state": 42,
+  "test_metrics": {
+    "Accuracy": 0.8751,
+    "Precision": 0.7015,
+    "Recall": 0.7207,
+    "F1-score": 0.711,
+    "ROC-AUC": 0.8909
+  }
+}
