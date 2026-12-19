@@ -1,15 +1,3 @@
-"""Helper functions shared by the notebook and the Streamlit app.
-
-Contents
-  1. Project constants (target / identifier / excluded columns)
-  2. check_structure()        - validates that a dataset fits the diabetes pipeline
-  3. data_quality_report()    - bonus: automatic data quality report (works on any DataFrame)
-  4. IQRCapper                - outlier capping fitted on training data only
-  5. FeatureEngineer          - bonus: automated, leakage-safe feature engineering
-  6. build_pipeline()         - preprocessing + model in ONE sklearn Pipeline
-  7. validate_inputs()        - checks values typed into the prediction form
-  8. build_pdf_report()       - bonus: PDF report built from real notebook results
-"""
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -18,20 +6,15 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-# 1. Constants
-
 TARGET = "Target"
-ID_COLS = ["SEQN", "SEQN_new"]                       # identifiers - never features
-GLUCOSE_COLS = ["LBXGLU", "LBXGLUSI", "LBXSGL"]       # excluded from the main models
-SURVEY_COL = "SDDSRVYR"                              # survey-cycle code, not a patient measurement
+ID_COLS = ["SEQN", "SEQN_new"]                      
+GLUCOSE_COLS = ["LBXGLU", "LBXGLUSI", "LBXSGL"]      
+SURVEY_COL = "SDDSRVYR"                              
 MODEL_FEATURE_BLACKLIST = [TARGET] + ID_COLS + GLUCOSE_COLS + [SURVEY_COL]
 
 
 
-# 2. Structure check for the diabetes-specific pipeline
-
 def check_structure(df, target=TARGET, group_col="SEQN"):
-    """Return (ok, messages). The diabetes pipeline needs a binary Target and an SEQN column."""
     msgs, ok = [], True
     if target not in df.columns:
         ok = False
@@ -53,7 +36,7 @@ def check_structure(df, target=TARGET, group_col="SEQN"):
 
 
 
-# 3. Automatic data quality report 
+# 1. Automatic data quality report 
 
 def data_quality_report(df, iqr_factor=1.5, verbose=True):
     """Build a data quality report for ANY DataFrame. Returns a dict of tables/values."""
@@ -77,11 +60,11 @@ def data_quality_report(df, iqr_factor=1.5, verbose=True):
     report["describe_numeric"] = num.describe().T if not num.empty else pd.DataFrame()
     report["describe_categorical"] = cat.describe().T if not cat.empty else pd.DataFrame()
 
-    # outliers (IQR rule) for every numeric column
+    # 2.outliers (IQR rule)
     rows = []
     for c in num.columns:
         s = num[c].dropna()
-        if s.empty or s.nunique() <= 2:        # skip empty and binary (0/1) columns - IQR is meaningless there
+        if s.empty or s.nunique() <= 2:      
             continue
         q1, q3 = s.quantile([0.25, 0.75])
         iqr = q3 - q1
@@ -92,7 +75,7 @@ def data_quality_report(df, iqr_factor=1.5, verbose=True):
     report["outliers"] = (pd.DataFrame(rows).set_index("column").sort_values("outlier_pct", ascending=False)
                           if rows else pd.DataFrame())
 
-    # summary of issues
+    
     issues = []
     if report["duplicate_rows"]:
         issues.append(f"{report['duplicate_rows']} fully duplicated rows.")
@@ -114,7 +97,7 @@ def data_quality_report(df, iqr_factor=1.5, verbose=True):
     neg_like = [c for c in num.columns if (num[c] < 0).any()]
     if neg_like:
         issues.append("Columns with negative values (check validity): " + ", ".join(neg_like[:8]))
-    # object columns that look numeric / inconsistent casing
+    
     for c in cat.columns:
         s = cat[c].dropna().astype(str)
         if s.empty:
@@ -136,11 +119,9 @@ def data_quality_report(df, iqr_factor=1.5, verbose=True):
 
 
 
-# 4. IQR capping 
+# 3. IQR capping 
 
 class IQRCapper(BaseEstimator, TransformerMixin):
-    """Clip each numeric column to [Q1 - k*IQR, Q3 + k*IQR] learned in fit()."""
-
     def __init__(self, factor=1.5):
         self.factor = factor
 
@@ -161,8 +142,8 @@ class IQRCapper(BaseEstimator, TransformerMixin):
         return np.array(self.columns_)
 
 
-# 
-# 5. Automated feature engineering 
+
+# 4. Automated feature engineering 
 
 FEATURE_RECIPES = [
     ("TG_HDL_ratio", ["LBXTR", "LBDHDD"],
@@ -187,10 +168,7 @@ for _name, _src, _f, _why in FEATURE_RECIPES:
 
 
 class FeatureEngineer(BaseEstimator, TransformerMixin):
-    """Adds every recipe whose source columns exist in the data. No statistics are learned.
-
-    Only feature NAMES are stored on the object (not functions), so a fitted pipeline can be pickled.
-    """
+    
 
     def __init__(self, recipes=None):
         self.recipes = recipes
@@ -216,7 +194,7 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
 
 
 
-# 6. Pipeline builder
+# 5. Pipeline
 
 def build_pipeline(model, scale=False, engineer=False, cap=True):
     steps = []
@@ -232,10 +210,9 @@ def build_pipeline(model, scale=False, engineer=False, cap=True):
 
 
 
-# 7. Input validation for the prediction form
+# 6. Input validation
 
 def validate_inputs(values, ranges):
-    """values: {col: float|None}; ranges: {col: (min, max)}. Returns (clean_dict, errors)."""
     errors, clean = [], {}
     for col, v in values.items():
         if v is None or (isinstance(v, float) and np.isnan(v)):
@@ -254,7 +231,7 @@ def validate_inputs(values, ranges):
 
 
 
-# 8. PDF report (reportlab) - content comes from real results passed in by the caller
+# 7. PDF report (reportlab)
 
 def build_pdf_report(path, sections, title="Diabetes Prediction Using Machine Learning - Report"):
     """sections: list of dicts {heading, paragraphs:[str], table:DataFrame|None, images:[png paths]}"""

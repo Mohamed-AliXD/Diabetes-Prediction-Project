@@ -16,13 +16,13 @@ University Data Mining project (Project 7). The notebook predicts the existing b
 Python 3.10+ is recommended (tested with Python 3.12; pandas 3.x, scikit-learn 1.9/1.10, numpy 2.5).
 ```bash
 python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ## Run the notebook
 ```bash
-jupyter lab Final_Diabetes_Prediction_Project.ipynb     # then Kernel > Restart & Run All
+jupyter lab Final_Diabetes_Prediction_Project.ipynb
 ```
 Run it from the project folder (it reads `data/Diabetes-NHANESDataset.csv` and writes to `outputs/`). Runtime on a single CPU core is about 3–4 minutes. All random states are fixed (`42`), so results are reproducible.
 
@@ -53,8 +53,6 @@ Sections: Dashboard, Data Explorer, Data Quality & Cleaning, Visualization, Mach
 
 **Predictions are educational and not a medical diagnosis.**
 
-## What was tested
-* Notebook executed top to bottom in a fresh virtual environment (no errors, ~3 min); verification checks in Section 12 all pass.
 * Streamlit app tested with Streamlit's `AppTest` harness (all pages, cleaning form, prediction, invalid/sparse input, data-quality PDF, upload of a different CSV) and started with `streamlit run`. It was not exercised in a real browser.
 * Flexibility test: the generic parts (quality report, explorer, cleaning, charts, export) were run on scikit-learn's bundled breast-cancer dataset (not used during development); the diabetes model correctly refuses it because it has no `Target`/`SEQN` structure.
 * The prediction interface re-uses the saved training pipeline; identifier and glucose inputs are rejected.
