@@ -49,10 +49,3 @@ Sections: Dashboard, Data Explorer, Data Quality & Cleaning, Visualization, Mach
 
 **Missingness shortcut (main caveat).** When laboratory values are missing, `Target` is almost always 1 (e.g. 98.9 % when `LBXGLU` is missing). Models can exploit this even after imputation. Results of the run in this package: headline test ROC-AUC ≈ 0.89 (Gradient Boosting; Random Forest equal), but only ≈ 0.77 (precision ≈ 0.39, recall ≈ 0.42) on test records whose laboratory values were measured. The second number is the more realistic one. We cannot claim that leakage is completely eliminated.
 
-**Other limitations.** No age or sex variables; one train/test split; small tuning grids; SVM trained on a 25 % training subsample (its cost grows quickly with data size); predictions from sparse input are unreliable (the app warns when fewer than 70 % of inputs are given).
-
-**Predictions are educational and not a medical diagnosis.**
-
-* Streamlit app tested with Streamlit's `AppTest` harness (all pages, cleaning form, prediction, invalid/sparse input, data-quality PDF, upload of a different CSV) and started with `streamlit run`. It was not exercised in a real browser.
-* Flexibility test: the generic parts (quality report, explorer, cleaning, charts, export) were run on scikit-learn's bundled breast-cancer dataset (not used during development); the diabetes model correctly refuses it because it has no `Target`/`SEQN` structure.
-* The prediction interface re-uses the saved training pipeline; identifier and glucose inputs are rejected.
